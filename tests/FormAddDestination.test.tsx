@@ -8,9 +8,23 @@ jest.mock('@/components/ui/tags-input', () => {
         TagsInputList: React.forwardRef((props: any, ref: any) => React.createElement('div', { ref, ...props })),
     };
 });
+// Mock Select to return a native <select> for accessibility and event support
+jest.mock('@/components/ui/select', () => {
+  const React = require('react');
+  return {
+    Select: ({ children, ...props }) => React.createElement('select', { ...props, role: 'combobox', 'aria-label': 'Status' }, children),
+    SelectTrigger: React.Fragment,
+    SelectContent: React.Fragment,
+    SelectGroup: React.Fragment,
+    SelectItem: ({ children, ...props }) => React.createElement('option', props, children),
+    SelectLabel: React.Fragment,
+    SelectValue: React.Fragment,
+  };
+});
 import { FormAddDestination } from "@/app/components/FormAddDestination";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { time } from "node:console";
+
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 
 jest.mock('next-auth', () => ({
@@ -34,9 +48,14 @@ jest.mock('../app/actions/destination-image', () => ({
     uploadDestinationCover: jest.fn().mockResolvedValue({ url: 'https://example.com/cover.png' }),
 }));
 
+const queryClient = new QueryClient();
+
 describe('FormAddDestination', () => {
     it('should display form fields', () => {
-        render(<FormAddDestination onClose={jest.fn()} />);
+        render(
+  <QueryClientProvider client={queryClient}>
+    <FormAddDestination onClose={jest.fn()} />
+  </QueryClientProvider>);
         const cityNameInput = screen.getByLabelText(/City Name/i);
         const statusInput = screen.getByRole('combobox', { name: /Status/i });
         const countryInput = screen.getByLabelText(/Country/i);
