@@ -88,11 +88,11 @@ const Header = () => {
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-border bg-secondary text-sm font-semibold cursor-pointer">
+              <div data-testid="avatar-trigger" className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-border bg-secondary text-sm font-semibold cursor-pointer">
                 {username?.[0]?.toUpperCase() ?? "U"}
               </div>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
+            <DropdownMenuContent align="end" data-testid="dropdown-menu-content">
               <DropdownMenuLabel>{username ?? "User"}</DropdownMenuLabel>
               <DropdownMenuGroup>
                 <DropdownMenuItem onClick={() => signOut()}>

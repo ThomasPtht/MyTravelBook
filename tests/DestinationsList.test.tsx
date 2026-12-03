@@ -14,6 +14,12 @@ jest.mock('@/lib/prisma', () => ({
     prisma: {},
 }));
 
+// CityCard importe les server actions, qui chargent Upstash (ESM, non géré par Jest)
+jest.mock('@/app/actions/destination', () => ({
+    deleteDestination: jest.fn(),
+    createDestination: jest.fn(),
+}));
+
 describe('DestinationsList', () => {
     const queryClient = new QueryClient();
 

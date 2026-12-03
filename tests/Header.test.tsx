@@ -72,6 +72,6 @@ describe('Header', () => {
     await userEvent.click(avatarTrigger);
     const dropdownContent = await screen.findByTestId('dropdown-menu-content');
     expect(dropdownContent).toBeInTheDocument();
-    expect(screen.getByText(/se déconnecter/i)).toBeInTheDocument();
+    expect(screen.getByText(/sign out/i)).toBeInTheDocument();
   });
 });

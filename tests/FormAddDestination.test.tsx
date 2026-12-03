@@ -50,12 +50,17 @@ jest.mock('../app/actions/destination-image', () => ({
 
 const queryClient = new QueryClient();
 
+// FormAddDestination utilise useQueryClient: il faut toujours le provider
+const renderForm = (onClose: () => void = jest.fn()) =>
+    render(
+        <QueryClientProvider client={queryClient}>
+            <FormAddDestination onClose={onClose} />
+        </QueryClientProvider>
+    );
+
 describe('FormAddDestination', () => {
     it('should display form fields', () => {
-        render(
-  <QueryClientProvider client={queryClient}>
-    <FormAddDestination onClose={jest.fn()} />
-  </QueryClientProvider>);
+        renderForm();
         const cityNameInput = screen.getByLabelText(/City Name/i);
         const statusInput = screen.getByRole('combobox', { name: /Status/i });
         const countryInput = screen.getByLabelText(/Country/i);
@@ -87,21 +92,21 @@ describe('FormAddDestination', () => {
     });
 
     it('should have a submit button', () => {
-        render(<FormAddDestination onClose={jest.fn()} />);
+        renderForm();
         const submitButton = screen.getByRole('button', { name: /Add Destination/i });
         expect(submitButton).toBeInTheDocument();
     });
 
     it('should call onClose when cancel button is clicked', () => {
         const onCloseMock = jest.fn();
-        render(<FormAddDestination onClose={onCloseMock} />);
+        renderForm(onCloseMock);
         const cancelButton = screen.getByRole('button', { name: /Cancel/i });
         fireEvent.click(cancelButton);
         expect(onCloseMock).toHaveBeenCalledTimes(1);
     });
 
     it('should submit form data', async () => {
-        render(<FormAddDestination onClose={jest.fn()} />);
+        renderForm();
         const cityNameInput = screen.getByLabelText(/City Name/i);
         const countryInput = screen.getByLabelText(/Country/i);
         const coverImageInput = screen.getByLabelText(/Cover/i);

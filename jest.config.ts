@@ -168,9 +168,11 @@ const config: Config = {
   // ],
 
   // An array of regexp pattern strings that are matched against all test paths, matched tests are skipped
-  // testPathIgnorePatterns: [
-  //   "\\\\node_modules\\\\"
-  // ],
+  // tests/comptes = tests Playwright (e2e), lancés par `npx playwright test`
+  testPathIgnorePatterns: [
+    "/node_modules/",
+    "/tests/comptes/",
+  ],
 
   // The regexp pattern or array of patterns that Jest uses to detect test files
   // testRegex: [],
