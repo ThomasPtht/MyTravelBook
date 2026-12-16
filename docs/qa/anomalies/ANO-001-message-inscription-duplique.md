@@ -1,46 +1,50 @@
-# ANO-001 — Message d'échec d'inscription dupliqué
+# ANO-001 — Message d'échec d'inscription dupliqué et imprécis
 
-- **Statut :** À confirmer lors de la première campagne
+- **Statut :** Ouverte
 - **Sévérité :** Mineure
 - **Priorité :** Basse
 - **Module :** Inscription et authentification
 - **Cas de test associé :** CT-CMP-007
-- **Version / commit :** à compléter lors de la confirmation
-- **Environnement :** à compléter
-- **Navigateur :** à compléter
-- **Date de découverte :** 16 décembre 2026, lors de la relecture des cas de tests
+- **Version / commit :** [à compléter]
+- **Environnement :** local
+- **Navigateur :** Chrome
+- **Date de découverte :** 2026-12-16, pendant la campagne comptes
 
 ## Préconditions et données
 
-- Un compte existe déjà avec l'adresse `test@gmail.com`.
-- Username saisi : `autrecompte`.
-- Email saisi : `test@gmail.com`.
-- Password saisi : `Valid123!`.
+Un compte existe déjà avec l'adresse `test@gmail.com`.
+
+Données saisies :
+- Username : `autrecompte`
+- Email : `test@gmail.com`
+- Password : `Valid123!`
 
 ## Étapes de reproduction
 
 1. Ouvrir `/register`.
-2. Renseigner le Username, l'Email déjà enregistré et le Password.
+2. Renseigner les champs avec les données ci-dessus.
 3. Cliquer sur « Create Account ».
 
 ## Résultat obtenu
 
-Le compte n'est pas créé, ce qui est correct, mais le message affiché répète le libellé d'erreur : « Registration failed: Registration failed ».
+Le compte n'est pas créé, le blocage est effectif. En revanche, le message affiché est dupliqué et générique :
+
+« Registration failed: registration failed »
 
 ## Résultat attendu
 
-Le compte n'est pas créé et un message unique et explicite est affiché, par exemple : « Registration failed. This email address is already in use. »
+Le compte n'est pas créé et un message d'échec unique et précis est affiché, par exemple :
 
-Le message ne doit pas exposer de détail technique interne.
+« This email address is already in use. »
 
 ## Impact
 
-L'utilisateur comprend que l'inscription a échoué, mais le message dupliqué donne une impression de défaut de finition et n'explique pas clairement la cause.
+Le contrôle métier fonctionne : aucun compte en double n'est créé. Le défaut porte uniquement sur le libellé. Le message dupliqué fait inachevé et, étant générique, il ne permet pas à l'utilisateur de comprendre que l'adresse email est déjà utilisée, donc de se corriger ou de se connecter avec son compte existant.
 
 ## Correction et retest
 
-- **Cause identifiée :** à compléter.
-- **Correction apportée :** à compléter.
-- **Date du retest :** à compléter.
-- **Résultat du retest :** à compléter.
-- **Cas de non-régression rejoués :** CT-CMP-002, CT-CMP-006 et CT-CMP-007.
+- **Cause identifiée :**
+- **Correction apportée :**
+- **Date du retest :**
+- **Résultat du retest :**
+- **Cas de non-régression rejoués :** CT-CMP-002, CT-CMP-006, CT-CMP-007
