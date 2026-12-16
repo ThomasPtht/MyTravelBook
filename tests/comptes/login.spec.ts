@@ -1,6 +1,10 @@
 import { test, expect } from "@playwright/test";
 
-test("connection with valid credentials", async ({ page }) => {
+
+
+test("CT-CMP-016 — Connexion avec des identifiants valides @smoke", async ({
+  page,
+}) => {
   await page.goto("/login");
 
   await page.getByLabel("Email").fill("test@gmail.com");
