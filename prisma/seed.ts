@@ -16,10 +16,13 @@ const TEST_USER = {
 async function main() {
   const hashed = await bcrypt.hash(TEST_USER.password, 10);
 
-  // upsert avec update vide: ne modifie pas le compte s'il existe déjà
+  // upsert le compte de test pour les tests Playwright
   await prisma.user.upsert({
     where: { email: TEST_USER.email },
-    update: {},
+    update: {
+      username: TEST_USER.username,
+      password: hashed,
+    },
     create: {
       username: TEST_USER.username,
       email: TEST_USER.email,
