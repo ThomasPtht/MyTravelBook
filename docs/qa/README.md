@@ -22,5 +22,6 @@ Ce dossier présente la démarche qualité appliquée à My Travel Book, projet 
 
 - Module couvert en détail : inscription et authentification.
 - Cas conçus : 28.
-- Cas automatisés avec Playwright : CT-CMP-002, CT-CMP-006 et CT-CMP-016.
-- Prochaine étape : exécuter une première campagne complète et consigner ses résultats.
+- Cas automatisés avec Playwright : CT-CMP-001, CT-CMP-002, CT-CMP-006 et CT-CMP-016, exécutés en local et en CI GitHub Actions.
+- Première campagne complète exécutée le 16 décembre 2026 : 28 cas exécutés, 24 réussis, 4 échoués, 3 anomalies ouvertes (ANO-001, ANO-002, ANO-003).
+- Prochaine étape : corriger les trois anomalies, retester les cas associés et leurs cas de non-régression.
